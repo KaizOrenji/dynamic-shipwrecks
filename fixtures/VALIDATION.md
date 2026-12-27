@@ -5,3 +5,5 @@ Production and pure checks compiled against unmodified official Meitou 0.53.0 as
 These checks do not start a graphical client, a game session, or load a real save. Do not equate compile or pure checks with actual game compatibility. No logs, game data, saved state or private paths are published.
 
 Managed integration: 35 checks each in en_GB, fr_FR and de_DE (English fallback), against official 0.53 managed runtime and stock data, synthetic isolated saves. All eight real wreck sites recover uniquely, full inventory permits retry, tide timing and cancel work; SaveCapture/SaveLoader restore eight exhausted markers and cargo in native storage. No graphics, no real player save, no GPU; navigation path and actual UI clicks not tested.
+
+2026-12-28: 0.2.1 regression test: native ModHost omitted the whole mod sidecar after its Write threw on malformed inner bytes. Preserve the exact bytes instead and disable markers and interactions; verified through native capture. 37 checks per EN/FR/DE fallback locale, 27 pure, 4 clean builds. Invalid outer envelope remains an engine-level limitation.

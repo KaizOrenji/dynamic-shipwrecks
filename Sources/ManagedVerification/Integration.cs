@@ -204,6 +204,20 @@ internal sealed class Integration
               sites.GroupBy(site=>site.Cargo).All(group=>CargoTotal(restored, restoredHero, group.First())==group.Count()) && Rows(restored, restoredHero, [restoredHero], ui).Count == 0,
             "A real save reload preserves all eight markers and items with no action to loot them again");
         Check(!world.TryTakeModFaultNotice(out _) && !restored.TryTakeModFaultNotice(out _), "No mod fault occurred");
+        using var malformed = NewWorld();
+        active = malformed;
+        var damaged = SaveGame.Load(output);
+        SaveLoader.Load(malformed, damaged, data, new SaveLoadOptions { Appearances = appearances });
+        damaged.ModData[ModId][^3] = 0xff;
+        byte[] expected = damaged.ModData[ModId].ToArray();
+        host.RestoreSaveData(malformed, damaged.ModData);
+        malformed.TellReady(fromSave: true);
+        malformed.RunTick();
+        var damagedHero=malformed.Snapshot.Characters.Single(character=>character.IsPlayer).Id;
+        Check(Markers(malformed).Count == 0 && Rows(malformed,damagedHero,[damagedHero],ui).Count==0,"Invalid salvage bytes disable map markers and wreck interactions");
+        var recaptured=SaveCapture.Capture(malformed,data,new SaveClock(3,2,0),options:new SaveCaptureOptions{DataFiles=db.Files,Levels=levels,Placements=placements,Seed=malformed.Seed});
+        host.CaptureSaveData(malformed,recaptured.ModData);
+        Check(recaptured.ModData.TryGetValue(ModId,out var preserved) && preserved.SequenceEqual(expected),"Native capture preserves invalid salvage bytes exactly, rather than dropping the mod sidecar");
         Console.WriteLine($"PASS {_checks} — {_language}");
 
         World NewWorld() => new(new WorldSettings { Seed = 73 }, walk, [

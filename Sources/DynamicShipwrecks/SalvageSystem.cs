@@ -15,7 +15,7 @@ internal sealed class SalvageSystem(ModContext context, WreckUi ui) : IWorldRead
     private int _surveyed;
     private int _recovered;
     private int _working;
-    private bool _saveUnreadable;
+    private byte[]? _unreadableState;
     private WreckView? _published;
 
     public void Ready(World world, bool fromSave)
@@ -116,7 +116,7 @@ internal sealed class SalvageSystem(ModContext context, WreckUi ui) : IWorldRead
     private void RefreshSites()
     {
         _present = 0;
-        if (_saveUnreadable || context.Population.LevelBuildingIds is not { } buildings) return;
+        if (_unreadableState is not null || context.Population.LevelBuildingIds is not { } buildings) return;
 
         foreach (var site in WreckSite.All)
         {
@@ -159,7 +159,7 @@ internal sealed class SalvageSystem(ModContext context, WreckUi ui) : IWorldRead
 
     public void Write(Stream stream)
     {
-        if (_saveUnreadable) throw new InvalidDataException("Preserving the unreadable salvage state.");
+        if (_unreadableState is { } raw) { stream.Write(raw); return; }
         stream.WriteByte(FormatVersion);
         stream.WriteByte((byte)_surveyed);
         stream.WriteByte((byte)_recovered);
@@ -167,25 +167,25 @@ internal sealed class SalvageSystem(ModContext context, WreckUi ui) : IWorldRead
 
     public void Read(Stream stream)
     {
-        int version = stream.ReadByte();
-        int surveyed = stream.ReadByte();
-        int recovered = stream.ReadByte();
-        if (version != FormatVersion || (surveyed & ~ValidFlags) != 0 || (recovered & ~surveyed) != 0 ||
-            stream.ReadByte() != -1)
-        {
-            _saveUnreadable = true;
-            throw new InvalidDataException("Invalid salvage state. Wreck interactions are disabled for this world.");
-        }
-
-        _surveyed = surveyed;
-        _recovered = recovered;
+        using var buffer = new MemoryStream();
+        stream.CopyTo(buffer);
+        _unreadableState = buffer.ToArray();
+        Array.Clear(_work);
+        _working = _present = 0;
+        if (_unreadableState.Length != 3 || _unreadableState[0] != FormatVersion ||
+            (_unreadableState[1] & ~ValidFlags) != 0 || (_unreadableState[2] & ~_unreadableState[1]) != 0)
+            throw new InvalidDataException("Invalid salvage state. Wreck interactions are disabled for this world; the original payload will be preserved.");
+        _surveyed = _unreadableState[1];
+        _recovered = _unreadableState[2];
+        _unreadableState = null;
     }
 
     public void Hash(ref StateHasher hasher)
     {
         hasher.Add(_surveyed);
         hasher.Add(_recovered);
-        hasher.Add(_saveUnreadable);
+        hasher.Add(_unreadableState is not null);
+        if (_unreadableState is { } raw) { hasher.Add(raw.Length); foreach (byte value in raw) hasher.Add((int)value); } 
         foreach (var work in _work)
         {
             hasher.Add(work is not null);

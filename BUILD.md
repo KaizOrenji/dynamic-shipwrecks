@@ -10,6 +10,7 @@ dotnet build Sources/DynamicShipwrecks/DynamicShipwrecks.csproj -c Release --art
 dotnet build Sources/PureChecks/PureChecks.csproj -c Release --artifacts-path ./out -p:GameDir=$refs
 dotnet ./out/bin/PureChecks/release/PureChecks.dll
 dotnet build Sources/Packager/Packager.csproj -c Release --artifacts-path ./out -p:GameDir=$refs
+if (Test-Path -LiteralPath './out/stage') { throw 'Use an empty staging directory; a second Copy-Item would nest the module.' }
 Copy-Item -LiteralPath './mod/Dynamic Shipwrecks' -Destination ./out/stage -Recurse
 dotnet ./out/bin/Packager/release/Packager.dll ./out/stage
 Copy-Item -LiteralPath ./out/bin/DynamicShipwrecks/release/DynamicShipwrecks.Meitou.dll -Destination ./out/stage
