@@ -19,3 +19,14 @@ The `Verification` project is retained as historical integration source from Mei
 
 No third-party code or Meitou/Kenshi binaries are distributed. No license grant is claimed by this candidate snapshot.
 Read-only stock catalog (optional, using your own installed Kenshi data): `dotnet ./out/bin/PureChecks/release/PureChecks.dll catalog 'C:\path\to\Kenshi'`. No game process is launched.
+
+## Optional managed harness (requires full official managed runtime)
+
+Use a disposable data folder and fresh output path; the harness reads your own Kenshi base data and writes a synthetic save. It does not launch the client or GPU.
+
+```powershell
+$env:MEITOU_DATA_DIR = Join-Path (Get-Location) 'out/isolated-data'
+dotnet build Sources/ManagedVerification/Verification.csproj -c Release --artifacts-path ./out -p:GameDir=$refs
+dotnet ./out/bin/Verification/release/Verification.dll $refs verify 'C:\path\to\Kenshi' './out/stage' './out/synthetic-save-en' en_GB
+```
+Repeat with a new output folder and `fr_FR` or `de_DE`. Do not reuse real player saves. Here `$refs` must contain the complete official managed runtime rather than only the four compile DLLs.
