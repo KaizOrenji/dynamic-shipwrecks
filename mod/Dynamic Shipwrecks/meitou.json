@@ -1,0 +1,11 @@
+{
+  "id": "kenshiprojects.dynamic-shipwrecks",
+  "apiVersion": 3,
+  "version": "0.2.0",
+  "gameVersion": "=0.53.0",
+  "assemblies": [
+    "DynamicShipwrecks.Meitou.dll"
+  ],
+  "entry": "DynamicShipwrecks.DynamicShipwrecksMod"
+}
+

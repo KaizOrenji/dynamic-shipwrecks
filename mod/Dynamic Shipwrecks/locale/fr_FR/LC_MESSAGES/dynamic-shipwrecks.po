@@ -1,0 +1,76 @@
+msgid ""
+msgstr ""
+"Language: fr_FR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Split-hull barge"
+msgstr "Barge à la coque fendue"
+
+msgid "Reefside barge"
+msgstr "Barge du récif"
+
+msgid "Broken-keel barge"
+msgstr "Barge à la quille brisée"
+
+msgid "Survey {1}"
+msgstr "Repérer l’épave · {1}"
+
+msgid "Recover cargo from {1}"
+msgstr "Récupérer la cargaison · {1}"
+
+msgid "Check tide at {1}"
+msgstr "Vérifier la marée · {1}"
+
+msgid "Cargo recovered"
+msgstr "Cargaison récupérée"
+
+msgid "Low tide until {1}"
+msgstr "Marée basse jusqu’à {1}"
+
+msgid "Next low tide at {1}"
+msgstr "Prochaine marée basse à {1}"
+
+msgid "Select an able squad member on dry ground beside the wreck."
+msgstr "Sélectionnez un membre de l’escouade en état d’agir, sur la terre ferme près de l’épave."
+
+msgid "Wreck charted. {1}"
+msgstr "Épave reportée sur la carte. {1}"
+
+msgid "Recovering cargo. Stay beside the wreck for four game minutes."
+msgstr "Récupération en cours. Restez près de l’épave pendant quatre minutes en jeu."
+
+msgid "The tide is coming in. Try again at {1}."
+msgstr "La marée monte. Revenez à {1}."
+
+msgid "Cargo recovery interrupted."
+msgstr "Récupération de la cargaison interrompue."
+
+msgid "This wreck's cargo is unavailable."
+msgstr "La cargaison de cette épave est indisponible."
+
+msgid "Make room in your inventory and try again."
+msgstr "Faites de la place dans votre inventaire et réessayez."
+
+msgid "Recovered cargo: {1}"
+msgstr "Cargaison récupérée · {1}"
+
+msgid "Silt-covered barge"
+msgstr "Barge envasée"
+
+msgid "Driftwood barge"
+msgstr "Barge des bois flottés"
+
+msgid "Stranded cargo barge"
+msgstr "Barge échouée"
+
+msgid "Tide-worn barge"
+msgstr "Barge érodée par la marée"
+
+msgid "Salt-stained barge"
+msgstr "Barge blanchie par le sel"
+
+msgid "Recovery in progress"
+msgstr "Récupération en cours"
+
+msgid "Tide rising: return at {1}"
+msgstr "Marée montante : revenez à {1}"
