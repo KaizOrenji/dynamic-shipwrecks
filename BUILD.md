@@ -5,7 +5,7 @@ Requirements: .NET SDK 11.0.100 and your own official Meitou 0.53.0 DLL director
 From the repository root, with the path pointing to your existing official Meitou installation:
 
 ```powershell
-$refs = 'C:\path\to\official\Meitou-0.53.0'
+$refs = 'C:\path\to\official\Meitou-0.27.0'
 dotnet build Sources/DynamicShipwrecks/DynamicShipwrecks.csproj -c Release --artifacts-path ./out -p:GameDir=$refs
 dotnet build Sources/PureChecks/PureChecks.csproj -c Release --artifacts-path ./out -p:GameDir=$refs
 dotnet ./out/bin/PureChecks/release/PureChecks.dll
@@ -31,3 +31,5 @@ dotnet build Sources/ManagedVerification/Verification.csproj -c Release --artifa
 dotnet ./out/bin/Verification/release/Verification.dll $refs verify 'C:\path\to\Kenshi' './out/stage' './out/synthetic-save-en' en_GB
 ```
 Repeat with a new output folder and `fr_FR` or `de_DE`. Do not reuse real player saves. Here `$refs` must contain the complete official managed runtime rather than only the four compile DLLs.
+## Meitou 0.27 compatibility candidate 0.2.2
+Version distincte : cible exacte 0.27.0/API 2. Source C# de production inchangée, manifeste adapté, tests synthétiques sur les DLL exactes installées : 37/37 EN et 37/37 FR (8 épaves stock, marées, collecte unique et octets sauvegarde corrompus). Aucun jeu graphique, GPU ni sauvegarde utilisateur. La version 0.53 historique reste distincte.
